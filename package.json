@@ -1,0 +1,55 @@
+{
+  "name": "@yeti-cgi/debugging-fun",
+  "version": "0.1.0",
+  "description": "An opt-in browser debugging overlay and cross-platform machine diagnostics CLI.",
+  "license": "LGPL-2.1-only",
+  "author": "Yeti CGI",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeticgi/debugging-fun.git"
+  },
+  "bugs": "https://github.com/yeticgi/debugging-fun/issues",
+  "homepage": "https://github.com/yeticgi/debugging-fun#readme",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./machine": {
+      "types": "./src/machine.d.ts",
+      "import": "./src/machine.js",
+      "default": "./src/machine.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "debugging-fun": "./bin/debugging-fun.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js && node --check src/machine.js && node --check bin/debugging-fun.js && npm test",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "debugging",
+    "diagnostics",
+    "overlay",
+    "cli",
+    "developer-tools"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
