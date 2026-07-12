@@ -1,6 +1,6 @@
 {
   "name": "@yeti-cgi/debugging-fun",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An opt-in browser debugging overlay and cross-platform machine diagnostics CLI.",
   "license": "LGPL-2.1-only",
   "author": "Yeti CGI",
@@ -25,7 +25,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "debugging-fun": "./bin/debugging-fun.js"
+    "debugging-fun": "bin/debugging-fun.js"
   },
   "files": [
     "bin",
@@ -50,6 +50,6 @@
   ],
   "publishConfig": {
     "access": "public",
-    "provenance": true
+    "provenance": false
   }
 }

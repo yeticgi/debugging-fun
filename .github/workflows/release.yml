@@ -1,6 +1,8 @@
 name: Publish to npm
 
 on:
+  push:
+    branches: [staging]
   release:
     types: [published]
 
@@ -21,4 +23,14 @@ jobs:
           package-manager-cache: false
       - run: npm ci
       - run: npm test
-      - run: npm publish
+      - name: Create unique alpha version
+        if: github.event_name == 'push'
+        run: |
+          BASE_VERSION=$(node -p "require('./package.json').version.split('-')[0]")
+          npm version "${BASE_VERSION}-alpha.${GITHUB_RUN_NUMBER}" --no-git-tag-version
+      - name: Publish alpha
+        if: github.event_name == 'push'
+        run: npm publish --tag alpha
+      - name: Publish stable
+        if: github.event_name == 'release'
+        run: npm publish --tag latest

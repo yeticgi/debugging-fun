@@ -55,7 +55,17 @@ The included GitHub Actions workflow publishes whenever a GitHub Release is publ
 4. In GitHub, create an environment named `npm`. Add required reviewers if desired.
 5. Update `package.json` to a version not already published, commit it, tag it (for example `v0.1.0`), and publish the matching GitHub Release.
 
-No long-lived `NPM_TOKEN` secret is required. The workflow requests an OIDC identity token and publishes with npm provenance.
+No long-lived `NPM_TOKEN` secret is required. The workflow requests an OIDC identity token; provenance is currently disabled by `publishConfig.provenance`.
+
+### Alpha releases
+
+Every push to the `staging` branch publishes a unique prerelease such as `0.1.1-alpha.42` under npm's `alpha` dist-tag. Install the newest staging build with:
+
+```sh
+npm install @yeti-cgi/debugging-fun@alpha
+```
+
+Alpha publishing does not change the stable `latest` tag. Keep `package.json` set to the intended next stable version; publishing a GitHub Release publishes that exact version under `latest`.
 
 ## Development
 
